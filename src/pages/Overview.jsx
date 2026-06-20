@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useMeetings } from "../context/MeetingsContext";
 import { useWallet } from "../context/WalletContext";
@@ -94,13 +95,13 @@ export default function Overview() {
               ["Documents", "/dashboard/documents"],
               ["Payments", "/dashboard/payments"],
             ].map(([label, to]) => (
-              <a
+              <Link
                 key={to}
-                href={to}
+                to={to}
                 className="px-4 py-2 bg-ink text-parchment text-sm rounded-sm hover:bg-ink-light transition-colors"
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
